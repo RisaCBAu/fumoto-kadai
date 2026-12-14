@@ -90,3 +90,28 @@ richness_map <- ggplot() +
   labs(x = NULL, y = NULL, fill = "Richness") +
   theme_bw()
 ggsave("results/richness_map.png", richness_map, width = 6, height = 6)
+
+library(ape)
+library(ftolr)
+
+fern_tree <- ft_tree(drop_og = TRUE)
+fern_tree
+head(fern_tree$tip.label, 3)
+ferns_grid <- ferns_grid |>
+  mutate(species_tree = str_replace(species, " ", "_"))
+
+species_list <- ferns_grid |>
+  distinct(species_tree) |>
+  mutate(in_tree = species_tree %in% fern_tree$tip.label)
+
+species_list |>
+  count(in_tree)
+species_list |>
+  filter(!in_tree)
+hymeno_tree <- keep.tip(
+  fern_tree,
+  species_list |>
+    filter(in_tree) |>
+    pull(species_tree)
+)
+plot(hymeno_tree, cex = 0.8)
