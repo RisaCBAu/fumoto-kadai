@@ -115,3 +115,32 @@ hymeno_tree <- keep.tip(
     pull(species_tree)
 )
 plot(hymeno_tree, cex = 0.8)
+
+calc_pd <- function(species, tree) {
+  sub_tree <- keep.tip(tree, species)   # 群集の種だけの系統樹
+  sum(sub_tree$edge.length)             # 枝の長さの合計
+}
+pd_by_cell <- ferns_grid |>
+  filter(species_tree %in% hymeno_tree$tip.label) |>
+  group_by(lat_cell, long_cell) |>
+  filter(n() >= 2) |>                     # 2種以上の地点
+  summarize(
+    richness = n(),
+    pd       = calc_pd(species_tree, hymeno_tree),
+    .groups  = "drop"
+  )
+
+pd_by_cell
+pd_richness_plot <- ggplot(
+  pd_by_cell,
+  aes(x = richness, y = pd)
+) +
+  geom_point(alpha = 0.5) +
+  geom_smooth() +
+  labs(
+    x = "Species richness",
+    y = "Phylogenetic diversity (PD)"
+  ) +
+  theme_bw()
+
+pd_richness_plot
