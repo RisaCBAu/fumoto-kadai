@@ -144,3 +144,17 @@ pd_richness_plot <- ggplot(
   theme_bw()
 
 pd_richness_plot
+pd_map <- ggplot() +
+  geom_sf(
+    data = japan,
+    fill = "grey90", color = "grey60"
+  ) +
+  geom_tile(
+    data = pd_by_cell,
+    aes(x = long_cell, y = lat_cell, fill = pd)
+  ) +
+  scale_fill_viridis_c() +
+  labs(x = NULL, y = NULL, fill = "PD") +
+  theme_bw()
+
+pd_map
