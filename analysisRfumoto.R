@@ -28,3 +28,4 @@ ferns_raw <- ferns_raw |>
   )
 
 write_csv(ferns_raw, "data_raw/dennstaedtiaceae_gbif.csv")
+
