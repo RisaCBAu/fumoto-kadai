@@ -158,3 +158,5 @@ pd_map <- ggplot() +
   theme_bw()
 
 pd_map
+
+usethis::use_readme_md()
